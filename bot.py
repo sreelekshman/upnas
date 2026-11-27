@@ -220,7 +220,11 @@ async def handle_video(update: Update, context: ContextTypes.DEFAULT_TYPE):
         [InlineKeyboardButton('TV Series', callback_data='tv_series')]
     ]
     reply_markup = InlineKeyboardMarkup(inline_keyboard=keyboard)
-    await status_msg.edit_text(f'{history_str}\n\n<b>🎬 Choose a category:</b>', reply_markup=reply_markup, parse_mode=ParseMode.HTML)
+    try:
+        await status_msg.delete()
+    except Exception:
+        pass
+    await update.message.reply_text(f'{history_str}\n\n<b>🎬 Choose a category:</b>', reply_markup=reply_markup, parse_mode=ParseMode.HTML)
 
 async def handle_tv_series(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
